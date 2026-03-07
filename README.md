@@ -1,28 +1,26 @@
 # BARS‑SCAN — сайт от студента для студентов
 
-[React](https://react.dev/)
-[Vite](https://vitejs.dev/)
-[TypeScript](https://www.typescriptlang.org/)
-[Node.js](https://nodejs.org/)
-[Express](https://expressjs.com/)
-[Socket.IO](https://socket.io/)
-[Tailwind CSS](https://tailwindcss.com/)
-[html5-qrcode](https://github.com/mebjas/html5-qrcode)
-[Caddy](https://caddyserver.com/)
-[PM2](https://pm2.keymetrics.io/)
-[Stars](https://github.com/h1kyou/bars-scan)
+[![React](https://img.shields.io/badge/React-18.2-61DAFB?logo=react&logoColor=white)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-5.x-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.2-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Express](https://img.shields.io/badge/Express-4.x-000000?logo=express&logoColor=white)](https://expressjs.com/)
+[![Socket.IO](https://img.shields.io/badge/Socket.IO-4.6-010101?logo=socket.io&logoColor=white)](https://socket.io/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38B2AC?logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![html5-qrcode](https://img.shields.io/badge/html5--qrcode-Scanner-EF4444?logo=qr-code&logoColor=white)](https://github.com/mebjas/html5-qrcode)
+[![Caddy](https://img.shields.io/badge/Caddy-Reverse%20Proxy-004B00?logo=caddy&logoColor=white)](https://caddyserver.com/)
+[![PM2](https://img.shields.io/badge/PM2-Process%20Manager-2B037A?logo=pm2&logoColor=white)](https://pm2.keymetrics.io/)
+[![Stars](https://img.shields.io/github/stars/h1kyou/bars-scan?style=social)](https://github.com/h1kyou/bars-scan)
 
 **Стек:** React 18 + TypeScript, Vite 5, Tailwind CSS, Express 4, Socket.IO 4, Node.js 18+, Caddy, PM2.
 
----
-
-Проект придуман и разработан бывшим студентом НИУ МЭИ для **удалённого отмечания посещаемости на парах** с помощью сканирования QR‑кодов из БАРС.
+Проект придуман и разработан бывшим студентом **НИУ МЭИ** для **удалённого отмечания посещаемости на парах** с помощью сканирования QR‑кодов из БАРС. Рассчитан на студентов именно этого вуза; при необходимости код можно переписать под свой вуз и свою систему учёта.
 
 **Рабочий сайт:** **[streamqr.ru](https://streamqr.ru)**
 
 **Суть простая:** открываешь сайт, наводишь камеру на QR‑код и сканируешь, система фиксирует ссылку и остальные студенты смогут отмечаться на паре.
 
-- **Для кого и зачем**: студентам, которым нужно отмечать посещаемость дистанционно или без лишней возни.
+- **Для кого и зачем**: студентам НИУ МЭИ (и при доработке — другим вузам), которым нужно отмечать посещаемость дистанционно или без лишней возни.
 - **Важно про секретность**: не распространяй ссылку на этот проект публично (соцсети, чаты). Пусть им пользуются только свои, чтобы не привлекать лишнее внимание и не ломать рабочую схему.
 
 ---
@@ -30,52 +28,81 @@
 ## Локальная установка
 
 1. **Клонируй репозиторий**
-  ```bash
+
+   ```bash
    git clone https://github.com/h1kyou/bars-scan.git
    cd bars-scan
-  ```
+   ```
+
 2. **Настрой `.env`**
-  - Скопируй пример:
-  - При необходимости поправь:
-    - `PORT` — порт backend (по умолчанию `3000`).
-    - `ALLOWED_PREFIXES` — разрешённые префиксы сайтов (По умолчанию: внутренняя система МЭИ - БАРС).
-    - `CORS_ORIGIN` — домен фронта (на dev можно `*`).
+
+   - Скопируй пример:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+   - При необходимости поправь:
+     - `PORT` — порт backend (по умолчанию `3000`).
+     - `ALLOWED_PREFIXES` — разрешённые префиксы сайтов (По умолчанию: внутренняя система МЭИ - БАРС).
+     - `CORS_ORIGIN` — домен фронта (на dev можно `*`).
 3. **Установи зависимости**
-  - Фронт:
-  - Бэкенд:
-    ```bash
-    cd server
-    npm install
-    cd ..
-    ```
+   - Фронт (из корня проекта):
+
+     ```bash
+     npm install
+     ```
+
+   - Бэкенд (из папки `server`):
+
+     ```bash
+     cd server
+     npm install
+     cd ..
+     ```
+
 4. **Запусти в режиме разработки**
-  - Бэкенд:
-  - Фронт (в соседнем терминале из корня проекта):
-    ```bash
-    npm run dev
-    ```
-  - Открой в браузере: `http://localhost:5173` (или тот порт, который покажет Vite).
+   - Бэкенд (из папки `server`):
+
+     ```bash
+     cd server
+     npm run dev
+     ```
+
+   - Фронт (в соседнем терминале из корня проекта):
+
+     ```bash
+     npm run dev
+     ```
+
+   - Открой в браузере: `http://localhost:5173` (или тот порт, который покажет Vite).
 
 ---
 
 ### Продакшн‑сборка
 
 1. **Собери фронт**
-  ```bash
+
+   ```bash
    npm install
    npm run build
-  ```
+   ```
+
    В итоге готовый фронт окажется в папке `dist`.
+
 2. **Поставь зависимости для сервера**
-  ```bash
+
+   ```bash
    cd server
    npm install --production
    cd ..
-  ```
+   ```
+
 3. **Проверь `.env` для продакшна**
-  - `PORT` — чаще всего `3000`.
-  - `FORCE_HTTPS=1`, если стоишь за Caddy и хочешь жёстко гнать всех на HTTPS.
-  - `CORS_ORIGIN=https://твой-домен` — домен с Caddy.
+
+   - `PORT` — чаще всего `3000`.
+   - `FORCE_HTTPS=1`, если стоишь за Caddy и хочешь жёстко гнать всех на HTTPS.
+   - `CORS_ORIGIN=https://твой-домен` — домен с Caddy.
 
 ---
 
